@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Limelight&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+:root
+{
+    --bg: #fafafa;
+    --btn-color: #0e5a25;
+}
+
+html
+{
+    scroll-behavior: smooth;
+}
+
+body
+{
+    font-family: "Poppins", sans-serif;
+    background-color: var(--bg);
+}
+
+h1, h2, h3, h4, h5, h6
+{
+    font-family: "Poppins", sans-serif;
+}
+
+a
+{
+    text-decoration: none;
+}
+
+ol{
+    margin-left: 24px;
+}
+
+/* Container */
+.cointainer{
+    max-width: 950px;
+    width: 85%;
+    margin: auto;
+}
+
+.cointainer h1, .cointainer p{
+    text-align: center;
+}
+
+.cointainer h1{
+    margin: 20px;
+
+}
+
+.gallery{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.card-inner{
+    position: relative;
+    height: 250px;
+    transform-style: preserve-3d;
+    transition: .5s;
+}
+
+.card-front, .card-back{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    backface-visibility: hidden;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 1px 2px 4px #0e5a25;
+}
+
+.card-front img{
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.card-back{
+    background-color: #d19018;
+    place-content: center;
+    transform: rotateY(180deg);
+}
+
+.card-back a{
+    color: #fff;
+}
+
+.card:hover .card-inner{
+    transform: rotateY(180deg);
+}
+
+.recipe{
+    margin-top: 20px;
+    display: grid;
+    gap: 20px;
+}
+
+.recip .item{
+    background-color: #fff;
+    padding: 15px;
+    border-left: 6px solid #000;
+}
+
+.team{
+    margin-top: 45px;
+    height: 75px;
+    width: 75px;
+    border-radius: 50%;
+}
+
+/* White Card Section */
+.white-card-section {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+/* White Card */
+.white-card {
+    width: 30%;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 20px 10px 50px;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+    position: relative;
+    cursor: pointer;
+    transition: transform .4s;
+    overflow: hidden;
+}
+
+/* Card Hover Lift */
+.white-card:hover,
+.white-card:active {
+    transform: translateY(-12px);
+}
+
+.circle-img {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: auto;
+}
+
+.circle-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Description Text */
+.desc {
+    text-align: center;
+    margin-top: 12px;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+/* Green Slide */
+.white-card .slide {
+    position: absolute;
+    left: 0;
+    bottom: -80px;    /* hidden */
+    width: 100%;
+    height: 70px;
+    background: #0e5a25;
+    color: white;
+    text-align: center;
+    line-height: 70px;
+    font-weight: bold;
+    border-radius: 0 0 15px 15px;
+    transition: bottom .5s ease;
+    content: "More Info";
+}
+
+.white-card:hover .slide,
+.white-card:active .slide {
+    bottom: 0;
+}
+
+@media(max-width: 700px){
+    .white-card-section {
+        flex-direction: column;
+    }
+    .white-card {
+        width: 100%;
+    }
+}
